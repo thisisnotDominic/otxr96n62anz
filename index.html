@@ -11,6 +11,9 @@
 :root{--ink:#16202a;--mut:#5b6773;--bg:#f3f5f7;--card:#fff;--pri:#14324f;--acc:#1f6fd1;--ok:#1e8e3e;--warn:#c77700;--bad:#c62828;--line:#dde2e7;color-scheme:light}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* app, not a document: no text selection, tap-to-search or long-press menus (except in form fields) */
+.phone{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.phone input,.phone select{-webkit-user-select:text;user-select:text}
 /* app shell: header / scrolling main / tab bar; framed like a phone on wide screens */
 .phone{display:flex;flex-direction:column;height:100dvh}
 @media (min-width:600px){
@@ -352,6 +355,7 @@ $('#mprev').onclick=()=>{ follow=false; curMap=(curMap+segs.length-1)%segs.lengt
 $('#mnext').onclick=()=>{ follow=false; curMap=(curMap+1)%segs.length; renderMap(true); };
 $('#backstep').onclick=()=>{ follow=true; renderMap(true); };
 $('#keybtn').onclick=()=>$('#mapbox').classList.toggle('showkey');
+$('#mapbox').addEventListener('contextmenu',e=>e.preventDefault());
 $('#mzin').onclick=()=>{zoom=Math.min(4,zoom*1.5); applyZoom();};
 $('#mzout').onclick=()=>{zoom=Math.max(0.5,zoom/1.5); applyZoom();};
 function applyZoom(){ const svg=$('#mapwrap svg'); if(svg){ svg.style.width=(zoom*100)+'%'; } }
