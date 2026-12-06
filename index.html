@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14324f">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
 <title>Transfer Guide · JFK → ICN → HKG</title>
 <style>
 :root{--ink:#16202a;--mut:#5b6773;--bg:#f3f5f7;--card:#fff;--pri:#14324f;--acc:#1f6fd1;--ok:#1e8e3e;--warn:#c77700;--bad:#c62828;--line:#dde2e7;color-scheme:light}
@@ -643,6 +645,9 @@ function renderAll(){
 }
 window.__app={S, fl, plan, phase, curIdx, refresh, tick, renderAll, MOCK, save, now};
 renderAll(); renderSetup(); tick();
+// offline copy of the page (service worker) and storage that Android won't clear
+if('serviceWorker' in navigator && /^https:|^http:\/\/localhost/.test(location.href)) navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{ navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); }catch(e){}
 setInterval(()=>{ tick(); renderAll(); }, 30000);
 }
 </script>
